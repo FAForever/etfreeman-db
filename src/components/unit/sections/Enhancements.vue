@@ -41,8 +41,8 @@ defineExpose({ name: 'Enhancements', isShown, isCompact: false, rowSpan })
     <template v-if="useTabs">
       <h2 class="uenhancements__title uc__section-title">Enhancements</h2>
       <div class="uenhancements__tabs">
-        <button v-for="{ key, icon } in SLOTS" :class="['uenhancements__tab', { active: activeTab === key }]"
-          @click="activeTab = key">
+        <button v-for="{ key, icon, label } in SLOTS" :class="['uenhancements__tab', { active: activeTab === key }]"
+          :title="label" @click="activeTab = key">
           <img :src="icon">
         </button>
       </div>
