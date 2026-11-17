@@ -47,6 +47,7 @@ const iconMode = computed({
             <span>{{ capitalize(field) }}</span>
           </label>
         </div>
+        <div class="asp__hint">Supports && (and), || (or), ! (exclude), () grouping</div>
       </section>
 
       <section class="asp__section">

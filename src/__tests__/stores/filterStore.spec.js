@@ -79,6 +79,69 @@ describe('Filter Store', () => {
     expect(store.passesFilters(unit)).toBe(true)
   })
 
+  it('text search supports boolean operators', () => {
+    const store = useFilterStore()
+    store.search = 'uel && striker'
+    const unit = { id: 'UEL0201', faction: 'uef', kind: 'Land', tech: 'T1', name: 'Striker' }
+    const other = { id: 'URL0105', faction: 'cybran', kind: 'Land', tech: 'T1', name: 'Mantis' }
+    expect(store.passesFilters(unit)).toBe(true)
+    expect(store.passesFilters(other)).toBe(false)
+  })
+
+  it('text search supports grouping and negation', () => {
+    const store = useFilterStore()
+    store.search = '(land || air) && !uef'
+    const landCybran = { id: 'URL0105', faction: 'cybran', kind: 'Land', tech: 'T1', name: 'Mantis' }
+    const landUef = { id: 'UEL0201', faction: 'uef', kind: 'Land', tech: 'T1', name: 'Striker' }
+    const navalCybran = { id: 'URS0102', faction: 'cybran', kind: 'Naval', tech: 'T1', name: 'Viper' }
+    expect(store.passesFilters(landCybran)).toBe(true)
+    expect(store.passesFilters(landUef)).toBe(false)
+    expect(store.passesFilters(navalCybran)).toBe(false)
+  })
+
+  it('negation in text search is case insensitive', () => {
+    const store = useFilterStore()
+    store.search = '!STRIKER'
+    const unit = { id: 'UEL0201', faction: 'uef', kind: 'Land', tech: 'T1', name: 'Striker' }
+    const other = { id: 'UEL0202', faction: 'uef', kind: 'Land', tech: 'T2', name: 'Pillar' }
+    expect(store.passesFilters(unit)).toBe(false)
+    expect(store.passesFilters(other)).toBe(true)
+  })
+
+  it('multi-word text search stays a single substring', () => {
+    const store = useFilterStore()
+    store.search = 'assault bot'
+    const unit = { id: 'UAL0201', faction: 'aeon', kind: 'Land', tech: 'T2', name: 'Blaze', description: 'Assault Bot' }
+    const other = { id: 'UAL0303', faction: 'aeon', kind: 'Land', tech: 'T3', name: 'Titan', description: 'Assault Siege Bot' }
+    expect(store.passesFilters(unit)).toBe(true)
+    expect(store.passesFilters(other)).toBe(false)
+  })
+
+  it('dangling operators are ignored in text search', () => {
+    const store = useFilterStore()
+    store.search = '!uef &&'
+    const cybran = { id: 'URL0105', faction: 'cybran', kind: 'Land', tech: 'T1', name: 'Mantis' }
+    const uef = { id: 'UEL0201', faction: 'uef', kind: 'Land', tech: 'T1', name: 'Striker' }
+    expect(store.searchError).toBe(false)
+    expect(store.passesFilters(cybran)).toBe(true)
+    expect(store.passesFilters(uef)).toBe(false)
+  })
+
+  it('invalid query filters everything out and raises searchError', () => {
+    const store = useFilterStore()
+    store.search = 'titan !seraphim'
+    const unit = { id: 'XSL0303', faction: 'seraphim', kind: 'Land', tech: 'T3', name: 'Othuun' }
+    expect(store.searchError).toBe(true)
+    expect(store.passesFilters(unit)).toBe(false)
+  })
+
+  it('valid and empty queries do not raise searchError', () => {
+    const store = useFilterStore()
+    expect(store.searchError).toBe(false)
+    store.search = 'uel && striker'
+    expect(store.searchError).toBe(false)
+  })
+
   it('toggleFaction removes faction when present', () => {
     const store = useFilterStore()
     store.toggleFaction('uef')

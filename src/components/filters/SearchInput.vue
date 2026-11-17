@@ -21,7 +21,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <div class="search-input">
+  <div class="search-input" :class="{ invalid: filterStore.searchError }">
     <Input id="filter-input" placeholder="filter" v-model="filterSearch" />
     <SettingsButton class="search-input__settings" v-model="settingsOpen" width="22" @click.stop />
     <AppSettingsPopup :open="settingsOpen" @close="settingsOpen = false" />
@@ -43,4 +43,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     --bcolor: #333
     box-shadow: none
     opacity: 0.5
+
+  &.invalid
+    :deep(.input), :deep(.input:focus)
+      border-color: #c34141
 </style>
