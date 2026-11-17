@@ -1,14 +1,15 @@
-import { ref, computed, onMounted, onUnmounted, inject } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 
-export const useContainerWidth = (containerRef, scrollbarGap = 10) => {
-  const rawWidth = ref(document.body.offsetWidth)
-  const containerWidth = computed(() => rawWidth.value - scrollbarGap)
+export const useContainerWidth = (containerRef) => {
+  const containerWidth = ref(document.body.offsetWidth)
 
-  const onResize = () => rawWidth.value = containerRef.value?.clientWidth ?? 0
-  const resizeFunctions = inject('resizeFunctions')
-
-  onMounted(() => resizeFunctions.value.callAndAdd(onResize))
-  onUnmounted(() => resizeFunctions.value.delete(onResize))
+  let observer
+  onMounted(() => {
+    containerWidth.value = containerRef.value?.clientWidth ?? 0
+    observer = new ResizeObserver(([entry]) => containerWidth.value = entry.contentRect.width)
+    observer.observe(containerRef.value)
+  })
+  onUnmounted(() => observer?.disconnect())
 
   return { containerWidth }
 }

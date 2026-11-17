@@ -361,10 +361,14 @@ pnpm run generate:cached:fat    # Generate from cache with fat
 ### Layout Algorithms
 
 **useOptimalLayout:**
-- Full subset enumeration (2^n) per row: widest fitting combination wins
-- Indexes priority-sorted before enumeration, so width ties favor important sections
-- Rows then sorted by summed section priority (`sectionSortScores`: Land > Air > Naval, negative for Intelligence/Support)
+- Priorities from `homeview/config.js` `sectionSortScores`: Land 1e6, Air 1e4, Naval 1e3, Support 0, Intelligence -1; unset sections default to 1 (`?? 1`)
+- Sections with priority > 100 (Land/Air/Naval) form the anchor queue: each anchors one row via `mustPlace`
+- Full subset enumeration (2^n) per row: fit check on real widths, selection by score = sum of effective widths (real width + `min(priority, 0) * 50` penalty for negative priorities)
+- Rows sorted by rowScore = sum of priorities + row width / 100 (100px = 1 point); within a row: priority desc, then width desc
 - Output is a flat section order; actual lines are drawn by CSS `flex-wrap` in `.home__units`
+
+**useContainerWidth:**
+- ResizeObserver on the container (catches scrollbar-induced shrink); no scrollbar gap subtraction
 
 **ByTypeView:**
 - Masonry layout via `@yeger/vue-masonry-wall`

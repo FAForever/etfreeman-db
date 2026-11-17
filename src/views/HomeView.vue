@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { useUnitData } from '@/composables/useUnitData.js'
 import { useOptimalLayout } from '@/composables/useOptimalLayout.js'
 import { useContainerWidth } from '@/composables/useContainerWidth.js'
-import { sectionSortScores } from '../components/homeview/config.js'
+import { sectionSortScores, highPriorityThreshold, pxPerPriorityPoint, negativePenaltyPxPerPoint } from '../components/homeview/config.js'
 import HomeTop from '../components/HomeTop.vue'
 import HomeSection from '../components/homeview/HomeSection.vue'
 
@@ -16,7 +16,8 @@ watch(isMobile, (notEnoughWidth) => !notEnoughWidth || router.push('/by-type'), 
 
 const containerRef = ref(null)
 const { containerWidth } = useContainerWidth(containerRef)
-const { optimalOrder } = useOptimalLayout(tierTree, containerWidth, { sectionSortScores })
+const { optimalOrder } = useOptimalLayout(tierTree, containerWidth,
+  { sectionSortScores, highPriorityThreshold, pxPerPriorityPoint, negativePenaltyPxPerPoint })
 </script>
 
 <template>

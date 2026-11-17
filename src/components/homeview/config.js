@@ -2,9 +2,13 @@ export const sectionSortScores = {
   'Land': 1e6,
   'Air': 1e4,
   'Naval': 1e3,
-  'Structures - Intelligence': -10,
-  'Structures - Support': -1
+  'Structures - Intelligence': -1,
+  'Structures - Support': 0
 }
+
+export const highPriorityThreshold = 100
+export const pxPerPriorityPoint = 100
+export const negativePenaltyPxPerPoint = 50
 
 export const tierButtons = {
   'Land': [5, 6, 3],
