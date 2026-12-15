@@ -1,3 +1,13 @@
+@mixin tooltip-box
+  background: #333
+  padding: 5px
+  border-radius: 5px
+  font-size: var(--tooltipfontsize)
+  font-weight: 400
+  color: #fff
+  line-height: 1.25
+  white-space: pre-line
+
 [data-tooltip]
   position: relative
 
@@ -17,21 +27,31 @@
     content: attr(data-tooltip)
     position: absolute
     z-index: 100
-    background: #333
-    padding: 5px
-    border-radius: 5px
-    font-size: var(--tooltipfontsize)
-    font-weight: 400
-    color: #fff
-    line-height: 1.25
-    white-space: pre-line
+    @include tooltip-box
 
-$tooltip-mods: (big: (width: max-content, max-width: 250px, padding: 8px), widest: (width: max-content, max-width: 350px, padding: 8px, font-size: 13px), smfont: (font-size: 13px), top: (bottom: calc(100% + 5px)), bottom: (top: calc(100% + 5px)), right: (left: 0), left: (right: 0), center: (left: 50%, transform: translateX(-50%)), wider: (left: -5px, right: -5px))
+$tooltip-mods: (big: (width: max-content, max-width: 250px, padding: 8px), widest: (width: max-content, max-width: 350px, padding: 8px, font-size: 13px), smfont: (font-size: 13px))
+$tooltip-anchors: (top: (bottom: calc(100% + 5px)), bottom: (top: calc(100% + 5px)), right: (left: 0), left: (right: 0), center: (left: 50%, transform: translateX(-50%)), wider: (left: -5px, right: -5px))
 
 @each $name, $styles in $tooltip-mods
+  [data-tooltip-params*="#{$name}"]:hover::after, .tooltip-overlay[data-tooltip-params*="#{$name}"]
+    @each $prop, $val in $styles
+      #{$prop}: $val
+
+@each $name, $styles in $tooltip-anchors
   [data-tooltip-params*="#{$name}"]:hover::after
     @each $prop, $val in $styles
       #{$prop}: $val
+
+@media (hover: hover)
+  [data-tooltip][data-tooltip-params*=overlay]:hover::after
+    content: none
+
+.tooltip-overlay
+  position: absolute
+  z-index: 1001
+  visibility: hidden
+  pointer-events: none
+  @include tooltip-box
 
 [data-tooltip][data-tooltip-params*=lineitem-value]
   text-decoration: none

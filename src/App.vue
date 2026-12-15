@@ -3,6 +3,7 @@ import { provide } from 'vue'
 import { RouterView } from 'vue-router'
 import { useResizeWatcher } from '@/composables/useResizeWatcher'
 import { useSmartScaling } from '@/composables/useSmartScaling'
+import { useTooltipOverlay } from '@/composables/useTooltipOverlay'
 import SvgSprite from '@/components/SvgSprite.vue'
 import BackgroundPicture from '@/components/app/BackgroundPicture.vue'
 import * as iconData from '@/data/svgicons/index.js'
@@ -12,6 +13,7 @@ const icons = Object.values(iconData)
 provide('icons', Object.fromEntries(icons.map(i => [i.name, i])))
 const { windowWidth, resizeFunctions } = useResizeWatcher()
 useSmartScaling({ windowWidth, resizeFunctions })
+useTooltipOverlay()
 
 window.addEventListener('scroll', () => {
   if (window.pageYOffset > 0) {

@@ -153,6 +153,7 @@ Supreme Commander: Forged Alliance Forever (FAF) unit database web application b
 - `useResizeWatcher.js` - Resize observation (returns `windowWidth`, `resizeFunctions` with `callAndAdd()`)
 - `useRowAlignment.js` - Row alignment logic
 - `useFactionColorFilter.js` - Faction color filtering
+- `useTooltipOverlay.js` - Body-level overlay tooltip for elements with `overlay` in `data-tooltip-params` (lazy-loads Floating UI from `src/vendor`)
 
 **Layout:**
 - `useOptimalLayout.js` - Optimal section layout algorithm (full subset enumeration)
@@ -190,6 +191,9 @@ Supreme Commander: Forged Alliance Forever (FAF) unit database web application b
 - `abstracts/` - Variables and mixins
 - `generated/` - Auto-generated sprites (git-ignored)
 - `modules/` - Style modules
+
+**`vendor/`** - Vendored third-party modules (ESLint-ignored; load only via dynamic `import()`)
+- `floating-ui.dom.mjs` - Floating UI positioning engine (dom + core + utils) bundled from master: npm 1.8.0 misplaces elements under the app's CSS `zoom`. Header: reason + rebuild recipe + MIT license
 
 ---
 
@@ -320,6 +324,13 @@ pnpm run generate:cached:fat    # Generate from cache with fat
 **Grouped by:** `WeaponCategory`, custom mappings, special cases
 
 **Sorted by:** DPS descending
+
+### Tooltips
+- One data source for both kinds: `data-tooltip` (text, `\n` = new line) + `data-tooltip-params` (space-separated modifiers, matched as substrings in `src/sass/modules/tooltip.sass`)
+- Box mods `big`, `widest`, `smfont` apply to both kinds; anchor mods `top`, `bottom`, `left`, `right`, `center`, `wider` are CSS-only
+- Default: CSS `::after` inside the element (clipped by the card's `overflow: hidden`)
+- `overlay` mod: `useTooltipOverlay` renders the same text/params in a body-level `.tooltip-overlay` positioned by Floating UI (offset 5, `flip({ flipAlignment: false })` = flips to the bottom only, never swaps the corner, `shift({ padding: 18 })` = min distance to the viewport edge, auto-updated): `top-start` = box starts at the element's left corner and grows right; `top-end` = starts at the right corner and grows left, chosen at hover time by geometry (element's left edge is in the right half of its `.uc` card); `max-width` = the `.uc` card width at hover time (`offsetWidth` − 20px, overrides the mod's 350px). CSS `::after` is suppressed on hover-capable devices, touch devices keep the CSS tooltip
+- Switching a tooltip between kinds = adding/removing `overlay` in its params; `adaptive` mod no longer exists
 
 ### Filter Behavior
 - Faction filters stored as `Set` with lowercase values: `'uef'`, `'cybran'`, `'aeon'`, `'seraphim'`
