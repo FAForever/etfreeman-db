@@ -260,7 +260,7 @@ export function parseOvercharge(content) {
 
 const WEAPON_KEYS = new Set(WHITELIST.Weapon.filter(k => typeof k === 'string'))
 const LITERAL_TYPES = new Set(['NumericLiteral', 'StringLiteral', 'BooleanLiteral'])
-export const UNIT_DB_DATA_LINE = /^--\s*UnitDatabaseData:\s*(\{.*\})\s*$/gm
+export const UNIT_DB_DATA_LINE = /^[ \t]*--\s*UnitDatabaseData:\s*(\{.*\})\s*$/gm
 
 function parseTopLevelLocals(content) {
   const ast = luaparse.parse(content, { comments: false })
@@ -274,20 +274,23 @@ function parseTopLevelLocals(content) {
   return locals
 }
 
+export function parseUnitDbDataLines(content, where = '') {
+  return [...content.matchAll(UNIT_DB_DATA_LINE)].map(([, json]) => {
+    try {
+      return JSON.parse(json)
+    } catch (e) {
+      throw new Error(`UnitDatabaseData${where}: invalid JSON: ${e.message}`)
+    }
+  })
+}
+
 export function extractUnitDbData(content, getFileContent) {
   const fail = (msg) => { throw new Error(`UnitDatabaseData: ${msg}`) }
-  const matches = [...content.matchAll(UNIT_DB_DATA_LINE)]
-  if (!matches.length) return null
-  if (matches.length > 1) fail('more than one annotation line')
+  const [data, ...extra] = parseUnitDbDataLines(content)
+  if (!data) return null
+  if (extra.length) fail('more than one annotation line')
 
-  let json
-  try {
-    json = JSON.parse(matches[0][1])
-  } catch (e) {
-    fail(`invalid JSON: ${e.message}`)
-  }
-
-  const { files, tooltip, ...bpKeys } = json
+  const { files, tooltip, ...bpKeys } = data
   const result = { ...bpKeys }
 
   for (const key of Object.keys(result)) {
@@ -342,7 +345,22 @@ export function extractUnitDbData(content, getFileContent) {
   return result
 }
 
-export function createConfig({ versionContent, shieldContent, overchargeContent, blueprintsUnitsContent, defaultComponentsContent, unitContent }) {
+export function extractUnitDbGlobals(files) {
+  const fail = (msg) => { throw new Error(`UnitDatabaseData: ${msg}`) }
+  const globals = {}
+  for (const [name, content] of Object.entries(files)) {
+    for (const data of parseUnitDbDataLines(content, ` in ${name}`)) {
+      for (const key of Object.keys(data)) {
+        if (key in globals) fail(`duplicate key "${key}" in ${name}`)
+      }
+      Object.assign(globals, data)
+    }
+  }
+  return globals
+}
+
+export function createConfig(files) {
+  const { versionContent, shieldContent, overchargeContent, blueprintsUnitsContent, defaultComponentsContent, unitContent } = files
   console.log('\nExtracting constants...')
   return {
     ...parseVersion(versionContent),
@@ -350,6 +368,7 @@ export function createConfig({ versionContent, shieldContent, overchargeContent,
     ...parseOvercharge(overchargeContent),
     ...parseVeterancyConstants(blueprintsUnitsContent, defaultComponentsContent),
     ...parseWreckageConstants(unitContent),
+    ...extractUnitDbGlobals(files),
   }
 }
 

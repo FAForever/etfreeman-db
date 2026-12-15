@@ -29,7 +29,8 @@ export const useUnitDataStore = defineStore('unitData', () => {
       veterancyRegenBuffs: json.veterancyRegenBuffs || [],
       wreckageTechMassMults: json.wreckageTechMassMults || {},
       wreckageWaterMult: json.wreckageWaterMult,
-      overchargeEnergyRatio: json.overchargeEnergyRatio
+      overchargeEnergyRatio: json.overchargeEnergyRatio,
+      transportSpeedReduction: json.transportSpeedReduction || {}
     }
 
     unitsMap.value = Object.fromEntries(units.value.map(u => [u.id, u]))

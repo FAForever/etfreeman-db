@@ -169,6 +169,7 @@ Supreme Commander: Forged Alliance Forever (FAF) unit database web application b
 **Helpers:**
 - `helpers/common.js` - Common utilities: `formatNum()`, `shorten()`, `round()`, `smartRound()`, `throttle()`, `storageBool`
 - `helpers/weaponHelper.js` - Weapon type helpers: `isMissile()`, `isTorpedo()`, `isAntiMissile()`, etc.
+- `helpers/transportTooltip.js` - `transportSpeedTooltip(unit)`: `[text, params]` or `null` for units with the `TRANSPORTATION` category; lines = `unitDefaults.transportSpeedReduction` (keys are `+`-joined categories in Lua check order, from the fa `blueprints-units.lua` data comment), each shown only if the transport can carry that class: slot count > 0 (`SlotsSmall/Medium/Large` for T1/T2/T3 land + SACU) or the `CANTRANSPORTCOMMANDER` category (ACU); naval/structure/T4/unknown keys never shown; a transport with no slot counts at all (Nomads) gets the default = everything but naval and structure, with category requirements (ACU) still applied
 
 **Weapon modules:**
 - `weapon/useWeaponGrouping.js` - Weapon grouping for comparison tables
@@ -219,6 +220,9 @@ Supreme Commander: Forged Alliance Forever (FAF) unit database web application b
   - `parseShield()` - Parse shield.lua constants
   - `parseVeterancyConstants()` - Parse veterancy multipliers
   - `parseWreckageConstants()` - Parse wreckage multipliers
+  - `extractUnitDbData()` - Parse `-- UnitDatabaseData: {json}` annotation of a projectile script (weapon fields + `tooltip`)
+  - `parseUnitDbDataLines()` - Split `-- UnitDatabaseData: {json}` lines of a lua file into parsed JSON objects (shared by both extractors)
+  - `extractUnitDbGlobals()` - Same annotation in the global lua files, many lines allowed (plain JSON, spread into the config by `createConfig` like the other parsers)
 - `fetcher.js` - Fetch blueprints from GitHub API
 - `downloader.js` - Download and cache blueprints locally
 

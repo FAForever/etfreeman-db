@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { round } from '@/composables/helpers/common';
+import { transportSpeedTooltip } from '@/composables/helpers/transportTooltip'
 import LineItem from '../helpers/LineItem.vue'
 import { useCompareStore } from '@/stores/compare'
 
@@ -43,7 +44,7 @@ const hitboxDepth = isSubmersible ? round(physics.MaxHitboxDepth ?? -(physics.El
 const hitboxTooltip = (suffix = '') => hitboxDepth && [`To damage this submerged unit, a surface-level projectile must have AOE strictly greater than ${hitboxDepth}${suffix}`, 'overlay lineitem-value widest']
 
 const physicsItems = [
-  { text: 'Speed', value: speedValue.value },
+  { text: 'Speed', value: speedValue.value, tooltip: transportSpeedTooltip(unit) },
   { text: 'Speed (on land)', value: getFinalSpeed(physics.MaxSpeed, physics.LandSpeedMultiplier) },
   { text: 'Speed (submerged)', value: getFinalSpeed(physics.MaxSpeed, physics.SubSpeedMultiplier) },
   { text: 'Speed (in water)', value: getFinalSpeed(physics.MaxSpeed, physics.WaterSpeedMultiplier) },
