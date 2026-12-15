@@ -274,12 +274,12 @@ function parseTopLevelLocals(content) {
   return locals
 }
 
-export function parseUnitDbDataLines(content, where = '') {
+export function parseUnitDbDataLines(content, name = '') {
   return [...content.matchAll(UNIT_DB_DATA_LINE)].map(([, json]) => {
     try {
       return JSON.parse(json)
     } catch (e) {
-      throw new Error(`UnitDatabaseData${where}: invalid JSON: ${e.message}`)
+      throw new Error(`UnitDatabaseData${name ? ` in ${name}` : ''}: invalid JSON: ${e.message}`)
     }
   })
 }
@@ -345,13 +345,23 @@ export function extractUnitDbData(content, getFileContent) {
   return result
 }
 
+export const CONFIG_FILES = {
+  versionContent: 'version.lua',
+  shieldContent: 'shield.lua',
+  overchargeContent: 'overcharge.lua',
+  blueprintsUnitsContent: 'blueprints-units.lua',
+  defaultComponentsContent: 'defaultcomponents.lua',
+  unitContent: 'unit.lua',
+}
+
 export function extractUnitDbGlobals(files) {
   const fail = (msg) => { throw new Error(`UnitDatabaseData: ${msg}`) }
   const globals = {}
   for (const [name, content] of Object.entries(files)) {
-    for (const data of parseUnitDbDataLines(content, ` in ${name}`)) {
+    const file = CONFIG_FILES[name]
+    for (const data of parseUnitDbDataLines(content, file)) {
       for (const key of Object.keys(data)) {
-        if (key in globals) fail(`duplicate key "${key}" in ${name}`)
+        if (Object.hasOwn(globals, key)) fail(`duplicate key "${key}" in ${file}`)
       }
       Object.assign(globals, data)
     }

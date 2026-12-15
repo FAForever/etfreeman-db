@@ -23,10 +23,10 @@ describe('extractUnitDbGlobals', () => {
   })
 
   it('fails on invalid JSON, naming the file', () => {
-    expect(() => extractUnitDbGlobals({ unitContent: '-- UnitDatabaseData: {"a": }\n' })).toThrow('in unitContent: invalid JSON')
+    expect(() => extractUnitDbGlobals({ unitContent: '-- UnitDatabaseData: {"a": }\n' })).toThrow('in unit.lua: invalid JSON')
   })
 
   it('fails on a key defined by two annotations', () => {
-    expect(() => extractUnitDbGlobals({ unitContent: '-- UnitDatabaseData: {"a": 1}\n-- UnitDatabaseData: {"a": 2}\n' })).toThrow('duplicate key "a"')
+    expect(() => extractUnitDbGlobals({ unitContent: '-- UnitDatabaseData: {"a": 1}\n-- UnitDatabaseData: {"a": 2}\n' })).toThrow('duplicate key "a" in unit.lua')
   })
 })

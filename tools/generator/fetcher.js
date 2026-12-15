@@ -1,4 +1,4 @@
-import { UNIT_DB_DATA_LINE } from './parser.js'
+import { UNIT_DB_DATA_LINE, CONFIG_FILES } from './parser.js'
 
 const REPOS = [
   {
@@ -17,14 +17,7 @@ const REPOS = [
   }
 ]
 
-export const DEFAULT_FILES = [
-  ['versionContent', 'version.lua'],
-  ['shieldContent', 'shield.lua'],
-  ['overchargeContent', 'overcharge.lua'],
-  ['blueprintsUnitsContent', 'blueprints-units.lua'],
-  ['defaultComponentsContent', 'defaultcomponents.lua'],
-  ['unitContent', 'unit.lua'],
-]
+export const DEFAULT_FILES = Object.entries(CONFIG_FILES)
 
 export async function fetchDefaults() {
   console.log('Fetching defaults from GitHub...')

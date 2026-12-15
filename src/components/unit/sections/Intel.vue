@@ -9,7 +9,7 @@ const { showedSections } = useCompareStore()
 const intel = unit.Intel || {}
 const { VisionRadiusOnDeath, IntelDurationOnDeath } = intel
 const visionTooltip = [
-  unit.Air?.EnableVisionWhileFalling && 'Gives vision even when was shot down and falling',
+  unit.Air?.EnableVisionWhileFalling && 'Keeps giving vision while falling after being shot down',
   IntelDurationOnDeath && VisionRadiusOnDeath && `Gives ${VisionRadiusOnDeath} vision for ${IntelDurationOnDeath} seconds after death crash`
 ].filter(Boolean).join('\n')
 const visionTooltipAttrs = visionTooltip && [visionTooltip, 'overlay lineitem-value widest']
