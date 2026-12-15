@@ -7,10 +7,16 @@ const { unit, compactOverride } = defineProps(['unit', 'compactOverride'])
 const { showedSections } = useCompareStore()
 
 const intel = unit.Intel || {}
+const { VisionRadiusOnDeath, IntelDurationOnDeath } = intel
+const visionTooltip = [
+  unit.Air?.EnableVisionWhileFalling && 'Gives vision even when was shot down and falling',
+  IntelDurationOnDeath && VisionRadiusOnDeath && `Gives ${VisionRadiusOnDeath} vision for ${IntelDurationOnDeath} seconds after death crash`
+].filter(Boolean).join('\n')
+const visionTooltipAttrs = visionTooltip && [visionTooltip, 'overlay lineitem-value widest']
 const isWater = ['amph', 'sea'].includes((unit.General?.Icon || '').split('/')[0])
 const intelConfig = [
   { key: 'OmniRadius', label: 'Omni radius' },
-  { label: 'Vision radius', value: intel.MaxVisionRadius ? null : (intel.VisionRadius ?? 10) },
+  { label: 'Vision radius', value: intel.MaxVisionRadius ? null : (intel.VisionRadius ?? 10), tooltip: visionTooltipAttrs },
   { label: 'Water vision radius', value: isWater ? (intel.WaterVisionRadius ?? 10) : null },
   { key: 'RadarRadius', label: 'Radar radius' },
   { key: 'SonarRadius', label: 'Sonar radius' },
@@ -24,7 +30,7 @@ const intelConfig = [
 
 const intelItems = intelConfig
   .filter(item => item.value !== undefined ? item.value : intel[item.key])
-  .map(item => ({ text: item.label, value: item.value !== undefined ? item.value : intel[item.key] }))
+  .map(item => ({ text: item.label, value: item.value !== undefined ? item.value : intel[item.key], tooltip: item.tooltip }))
 
 const isCompact = computed(() => intelItems.length <= 3)
 const isShown = computed(() => showedSections['Intel'] && intelItems.length > 0)
@@ -38,7 +44,7 @@ defineExpose({ name: 'Intel', isCompact, isShown, expandScore })
     <div class="uc__section-query">
       <h2 class="uc__section-title">Intel</h2>
       <div class="uc__section-line">
-        <LineItem v-for="item in intelItems" :text="item.text + ':'" :value="item.value" />
+        <LineItem v-for="item in intelItems" :text="item.text + ':'" :value="item.value" :data-tooltip="item.tooltip?.[0]" :data-tooltip-params="item.tooltip?.[1]" />
       </div>
     </div>
   </div>

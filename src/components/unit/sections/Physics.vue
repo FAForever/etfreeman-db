@@ -40,7 +40,7 @@ const backupSpeed = (multiplier) => {
 }
 
 const hitboxDepth = isSubmersible ? round(physics.MaxHitboxDepth ?? -(physics.Elevation + unit.SizeY + (unit.CollisionOffsetY || 0)), 3) : null
-const hitboxTooltip = (suffix = '') => hitboxDepth && [`To damage this submerged unit, a surface-level projectile must have AOE strictly greater than ${hitboxDepth}${suffix}`, 'top left smfont lineitem-value wider']
+const hitboxTooltip = (suffix = '') => hitboxDepth && [`To damage this submerged unit, a surface-level projectile must have AOE strictly greater than ${hitboxDepth}${suffix}`, 'overlay lineitem-value widest']
 
 const physicsItems = [
   { text: 'Speed', value: speedValue.value },

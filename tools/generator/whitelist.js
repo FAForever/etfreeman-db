@@ -15,12 +15,13 @@ export default {
 
   Intel: ['OmniRadius','VisionRadius', 'WaterVisionRadius', 'RadarRadius', 'SonarRadius',
           'RadarStealthFieldRadius', 'SonarStealthFieldRadius', 'ReactivateTime',
-          'MaxVisionRadius', 'MinVisionRadius', 'RemoteViewingRadius'],
+          'MaxVisionRadius', 'MinVisionRadius', 'RemoteViewingRadius',
+          'VisionRadiusOnDeath', 'IntelDurationOnDeath'],
 
   Physics: ['MaxSpeed', 'TurnRate', 'BackUpDistance', 'MaxSpeedReverse', 'Elevation',
             'FuelUseTime', 'FuelRechargeRate', 'SniperModeSpeedMultiplier','WaterSpeedMultiplier','LandSpeedMultiplier','SubSpeedMultiplier'],
 
-  Air: ['MaxAirspeed', 'MinAirspeed', 'TurnSpeed', 'CombatTurnSpeed', 'StartTurnDistance'],
+  Air: ['MaxAirspeed', 'MinAirspeed', 'TurnSpeed', 'CombatTurnSpeed', 'StartTurnDistance', 'EnableVisionWhileFalling'],
 
   Display: ['Abilities'],
 
