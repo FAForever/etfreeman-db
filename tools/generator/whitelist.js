@@ -19,7 +19,7 @@ export default {
           'VisionRadiusOnDeath', 'IntelDurationOnDeath'],
 
   Physics: ['MaxSpeed', 'TurnRate', 'BackUpDistance', 'MaxSpeedReverse', 'Elevation',
-            'FuelUseTime', 'FuelRechargeRate', 'SniperModeSpeedMultiplier','WaterSpeedMultiplier','LandSpeedMultiplier','SubSpeedMultiplier'],
+            'FuelUseTime', 'FuelRechargeRate', 'SniperModeSpeedMultiplier','WaterSpeedMultiplier','LandSpeedMultiplier','SubSpeedMultiplier', 'TransportSpeedReduction'],
 
   Air: ['MaxAirspeed', 'MinAirspeed', 'TurnSpeed', 'CombatTurnSpeed', 'StartTurnDistance', 'EnableVisionWhileFalling'],
 

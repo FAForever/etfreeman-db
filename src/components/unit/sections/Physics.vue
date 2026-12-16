@@ -58,6 +58,7 @@ const physicsItems = [
   { text: 'B. Speed (submerged)', value: backupSpeed(physics.SubSpeedMultiplier) },
   { text: 'B. Speed (in water)', value: backupSpeed(physics.WaterSpeedMultiplier) },
   { text: 'B. Speed (sniper mode)', value: backupSpeed(physics.SniperModeSpeedMultiplier) },
+  { text: 'Slows transport by', value: physics.TransportSpeedReduction },
   { text: 'Elevation', value: isAir ? physics.Elevation : null, dontSkipZero: true },
   { text: 'Max Hitbox Depth', value: isSubmersible ? physics.MaxHitboxDepth : null, tooltip: hitboxTooltip(' (lower in shallow water)') },
   { text: 'Hitbox Depth', value: isSubmersible && !physics.MaxHitboxDepth ? hitboxDepth : null, tooltip: hitboxTooltip() },
