@@ -41,6 +41,7 @@ window.addEventListener('scroll', () => {
 @use './sass/generated/ui_sprites.sass'
 @use './sass/modules/link.sass'
 @use './sass/modules/fraction.sass'
+@use './sass/modules/common.sass'
 @use './sass/modules/tooltip.sass'
 @use './sass/modules/tool-btn.sass'
 @use './sass/modules/popup.sass'

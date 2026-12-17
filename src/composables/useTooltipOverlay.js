@@ -42,7 +42,7 @@ export const useTooltipOverlay = () => {
     tooltip = document.createElement('div')
     tooltip.className = 'tooltip-overlay'
     tooltip.dataset.tooltipParams = target.dataset.tooltipParams
-    tooltip.textContent = target.dataset.tooltip
+    tooltip.innerHTML = target.dataset.tooltip
     document.body.append(tooltip)
     place(target)
   }

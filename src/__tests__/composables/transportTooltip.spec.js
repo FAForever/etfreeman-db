@@ -9,7 +9,7 @@ const T1 = { TransportClass: 10, SlotsSmall: 6, SlotsMedium: 2, SlotsLarge: 1 }
 const stinger = { TransportClass: 1, SlotsSmall: 1, SlotsMedium: 1, SlotsLarge: 0 }
 const landUnit = { Categories: ['LAND', 'TECH1'] }
 
-const lines = (unit) => transportSpeedTooltip(unit)?.[0].split('\n').slice(1)
+const lines = (unit) => [...transportSpeedTooltip(unit)[0].matchAll(/<tr><td>(.*?)<\/td><td><b>(.*?)<\/b><\/td><\/tr>/g)].map(([, name, value]) => `${name}: ${value}`)
 
 describe('transportSpeedTooltip', () => {
   beforeEach(() => {
@@ -25,8 +25,8 @@ describe('transportSpeedTooltip', () => {
 
   it('returns text and params', () => {
     const [text, params] = transportSpeedTooltip(transport(T1))
-    expect(params).toBe('overlay lineitem-value widest')
-    expect(text.startsWith("Each carried unit reduces the transport's speed by:\n")).toBe(true)
+    expect(params).toBe('overlay lineitem-value widest lgfont')
+    expect(text.startsWith('<div class="ta-c">Cargo reduces speed</div><table><tr><th>unit type</th><th>slows by</th></tr>')).toBe(true)
   })
 
   it('shows what the slots allow, in data order, hiding untransportable classes', () => {

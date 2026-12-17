@@ -29,7 +29,7 @@
     z-index: 100
     @include tooltip-box
 
-$tooltip-mods: (big: (width: max-content, max-width: 250px, padding: 8px), widest: (width: max-content, max-width: 350px, padding: 8px, font-size: 13px), smfont: (font-size: 13px))
+$tooltip-mods: (big: (width: max-content, max-width: 250px, padding: 8px), widest: (width: max-content, max-width: 350px, padding: 8px, font-size: 13px), lgfont: (font-size: 15px), smfont: (font-size: 13px))
 $tooltip-anchors: (top: (bottom: calc(100% + 5px)), bottom: (top: calc(100% + 5px)), right: (left: 0), left: (right: 0), center: (left: 50%, transform: translateX(-50%)), wider: (left: -5px, right: -5px))
 
 @each $name, $styles in $tooltip-mods
@@ -52,6 +52,14 @@ $tooltip-anchors: (top: (bottom: calc(100% + 5px)), bottom: (top: calc(100% + 5p
   visibility: hidden
   pointer-events: none
   @include tooltip-box
+  table:not(:first-child)
+    margin: 5px auto 0
+  table
+    th, td
+      border: 1px solid #666
+      padding: 0 6px
+    td + td
+      text-align: center
 
 [data-tooltip][data-tooltip-params*=lineitem-value]
   text-decoration: none

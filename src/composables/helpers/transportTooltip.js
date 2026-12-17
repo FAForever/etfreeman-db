@@ -20,11 +20,14 @@ const canCarry = (unit, transport, key) => {
   return !!requirement && transport[requirement] > 0
 }
 
+const escapeHtml = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const row = ([key, value]) => `<tr><td>${escapeHtml(RULES[key]?.[0] ?? key.toLowerCase())}</td><td><b>${escapeHtml(value)}</b></td></tr>`
+
 export const transportSpeedTooltip = (unit) => {
   if (!unit.Categories?.includes('TRANSPORTATION')) return null
   const transport = unit.Transport || {}
-  const lines = Object.entries(useUnitDataStore().unitDefaults.transportSpeedReduction)
+  const rows = Object.entries(useUnitDataStore().unitDefaults.transportSpeedReduction)
     .filter(([key]) => canCarry(unit, transport, key))
-    .map(([key, value]) => `${RULES[key]?.[0] ?? key.toLowerCase()}: ${value}`)
-  return lines.length ? [`Each carried unit reduces the transport's speed by:\n${lines.join('\n')}`, 'overlay lineitem-value widest'] : null
+    .map(row)
+  return rows.length ? [`<div class="ta-c">Cargo reduces speed</div><table><tr><th>unit type</th><th>slows by</th></tr>${rows.join('')}</table>`, 'overlay lineitem-value widest lgfont'] : null
 }
