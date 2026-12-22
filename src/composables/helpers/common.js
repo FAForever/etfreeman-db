@@ -17,9 +17,9 @@ export const shorten = (num, locale = true, twoDecimals = false) => {
   return localed
 }
 
-export const round = (value, decimals = 0) => {
+export const round = (value, decimals = 0, roundFn = Math.round) => {
   const multiplier = 10 ** decimals
-  return Math.round((value || 0) * multiplier) / multiplier
+  return roundFn((value || 0) * multiplier) / multiplier
 }
 
 export const smartRound = (val) => {

@@ -34,6 +34,9 @@ const getStat = (ctx, weapon, stat) => {
       return weapon.FiringTolerance
     case Column.YAW:
       return weapon.TurretYawRange
+    case Column.DEPLOY:
+      if (!weapon.WeaponUnpackAnimationDuration) return null
+      return [weapon.WeaponUnpackAnimationDuration, weapon.WeaponPackAnimationDuration ?? weapon.WeaponUnpackAnimationDuration]
     case Column.HP:
       return weapon.Projectile?.Health || null
     case Column.CYCLE: {
@@ -66,6 +69,11 @@ const formatValue = (val, stat) => {
   if (stat == Column.CYCLE || stat == Column.CYCLE_TO_SHIELDS) return getCycleTextFromVal(val, null)
   if (stat == Column.HP) return shorten(val)
   if ([Column.RANGE, Column.AOE].includes(stat) && Array.isArray(val)) return val[0] + "&#8209;" + shorten(val[1])
+  if (stat == Column.DEPLOY) {
+    if (!Array.isArray(val)) return '-'
+    const s = (d) => round(d, 1, Math.ceil) + 's'
+    return val[0] === val[1] ? s(val[0]) : `unpack&nbsp;${s(val[0])}<br>pack&nbsp;${s(val[1])}`
+  }
   if (typeof val == 'number') return smartRound(val)
   return val
 }
@@ -108,6 +116,7 @@ const aggregateColumn = (ctx, stats, column) => {
     case Column.FIRING_TOLERANCE:
     case Column.MUZZLE_VELOCITY:
     case Column.YAW:
+    case Column.DEPLOY:
       return formatShrinkableParam(values, column)
 
     default:

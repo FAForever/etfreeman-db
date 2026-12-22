@@ -9,13 +9,13 @@ export const Column = Object.freeze({
   MUZZLE_VELOCITY: 'muzzleVelocity',
   FIRING_TOLERANCE: 'firingTolerance', YAW: 'yaw',
   RANDOMNESS: 'randomness', RANDOMNESS_MOVE: 'randomnessMove',
-  CYCLE: 'cycle', CYCLE_TO_SHIELDS: 'cycle to shields'
+  CYCLE: 'cycle', CYCLE_TO_SHIELDS: 'cycle to shields', DEPLOY: 'deploy'
 })
 
 const COLUMN_ORDER = [
   Column.TYPE, Column.DPS, Column.DPS_PER_MASS,
   Column.HP, Column.DPS_TO_SHIELDS, Column.DPS_TO_SHIELDS_PER_MASS,
-  Column.RANGE, Column.AOE, Column.DOT, Column.MUZZLE_VELOCITY,
+  Column.RANGE, Column.AOE, Column.DEPLOY, Column.DOT, Column.MUZZLE_VELOCITY,
   Column.FIRING_TOLERANCE, Column.YAW, Column.RANDOMNESS,
   Column.RANDOMNESS_MOVE, Column.CYCLE, Column.CYCLE_TO_SHIELDS
 ]
@@ -28,6 +28,7 @@ export function useWeaponColumns(visibleWeapons, getFractionHTML) {
     [Column.DPS_TO_SHIELDS]: `<span data-tooltip-params="top-center-humble" data-tooltip="dps to shields">DPStS</span>`,
     [Column.DPS_TO_SHIELDS_PER_MASS]: getFractionHTML(true),
     [Column.CYCLE_TO_SHIELDS]: `cycle<br>to shields`,
+    [Column.DEPLOY]: visibleWeapons.value.some(w => w.WeaponUnpackLocksMotion) ? 'deploy' : 'unpack',
     [Column.MUZZLE_VELOCITY]: `<span data-tooltip-params="top-center-humble" data-tooltip="muzzle velocity">MV</span>`,
     [Column.RANDOMNESS]: `<span data-tooltip-params="top-center-humble" data-tooltip="fire randomness">RNG</span>`,
     [Column.RANDOMNESS_MOVE]: `fire<br>random.<br>while<br>moving`,
@@ -49,6 +50,7 @@ export function useWeaponColumns(visibleWeapons, getFractionHTML) {
       }
       if (weapon.FiringRandomness) present.add(Column.RANDOMNESS)
       if (weapon.FiringRandomnessWhileMoving) present.add(Column.RANDOMNESS_MOVE)
+      if (weapon.WeaponUnpackAnimationDuration > 0) present.add(Column.DEPLOY)
     }
 
     if (visibleWeapons.value.some(w => w.dps != null)) {

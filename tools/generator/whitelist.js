@@ -43,6 +43,7 @@ export default {
   Weapon: ['DisplayName', 'Label', 'WeaponCategory', 'DamageType', 'DummyWeapon',
            'TargetRestrictOnlyAllow', 'TargetRestrictDisallow', 'IgnoreIfDisabled',
            'FireOnDeath', 'ForceSingleFire', 'ManualFire', 'WeaponUnpackAnimation',
+           'WeaponUnpackAnimationDuration', 'WeaponPackAnimationDuration', 'WeaponUnpackLocksMotion',
            'MaxRadius', 'MinRadius', 'Damage', 'DamageRadius', 'DamageToShields',
            'InitialDamage', 'NukeInnerRingRadius', 'NukeOuterRingRadius',
            'NukeInnerRingDamage', 'NukeOuterRingDamage', 'DoTDelayFirstPulse', 'DoTTime', 'DoTPulses',

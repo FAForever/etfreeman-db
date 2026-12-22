@@ -4,7 +4,7 @@ const REPOS = [
   {
     name: 'fa',
     owner: 'FAForever',
-    branch: 'deploy/faf',
+    branch: process.env.FA_BRANCH || 'deploy/faf',
     paths: ['units', 'lua/version.lua', 'lua/shield.lua', 'lua/shared/overcharge.lua', 'lua/system/blueprints-units.lua', 'lua/defaultcomponents.lua', 'lua/sim/Unit.lua'],
     projectilePaths: ['projectiles']
   },
